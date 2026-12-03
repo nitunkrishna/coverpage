@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MBSTU Cover Page Generator</title>
+  <link rel="icon" href="assets/mbstu-logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="frame">
+    <header class="site-header">
+      <img src="assets/mbstu-logo.webp" alt="MBSTU logo" width="72" height="72">
+      <div>
+        <h1>Cover Page Generator</h1>
+        <p>Mawlana Bhashani Science &amp; Technology University</p>
+      </div>
+    </header>
+
+    <a class="jump" href="#preview">See live preview below ↓</a>
+
+    <main class="layout">
+      <!-- ============ LEFT : FORM ============ -->
+      <form class="form-col" id="coverForm" novalidate autocomplete="off">
+
+        <section class="card">
+          <h2>Course details</h2>
+
+          <div class="field">
+            <label for="department">Department <span class="req">*</span></label>
+            <select id="department" required></select>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="courseCode">Course Code <span class="req">*</span></label>
+              <input type="text" id="courseCode" placeholder="e.g. CSE-1101">
+            </div>
+            <div class="field">
+              <label for="assignNo"><span data-lbl="no">Assignment No</span> <span class="req">*</span></label>
+              <input type="text" id="assignNo" placeholder="e.g. 01">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="courseTitle">Course Title <span class="req">*</span></label>
+            <input type="text" id="courseTitle" required placeholder="e.g. Database Management Systems">
+          </div>
+
+          <div class="field">
+            <label for="assignName"><span data-lbl="name">Name of Assignment</span> <span class="req">*</span></label>
+            <input type="text" id="assignName" placeholder="e.g. ER Diagram for a Library System">
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Submitted by</h2>
+
+          <div class="field">
+            <label for="name">Name <span class="req">*</span></label>
+            <input type="text" id="name" required placeholder="Your full name">
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="studentId">ID <span class="req">*</span></label>
+              <input type="text" id="studentId" required placeholder="e.g. CE24001">
+            </div>
+            <div class="field">
+              <label for="session">Session <span class="req">*</span></label>
+              <input type="text" id="session" placeholder="e.g. 2023-24">
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend>Year <span class="req">*</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="year" value="1st"><span>1st</span></label>
+              <label class="choice"><input type="radio" name="year" value="2nd"><span>2nd</span></label>
+              <label class="choice"><input type="radio" name="year" value="3rd"><span>3rd</span></label>
+              <label class="choice"><input type="radio" name="year" value="4th"><span>4th</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Semester <span class="req">*</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="semester" value="1st"><span>1st</span></label>
+              <label class="choice"><input type="radio" name="semester" value="2nd"><span>2nd</span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="card">
+          <h2>Submitted to</h2>
+
+          <div class="field">
+            <label for="teacherName">Teacher's Name <span class="req">*</span></label>
+            <input type="text" id="teacherName" required placeholder="e.g. Dr. Md. Example Rahman">
+          </div>
+
+          <div class="field">
+            <label for="designation">Designation <span class="req">*</span></label>
+            <select id="designation" required>
+              <option value="" disabled selected>Select designation…</option>
+              <option>Professor</option>
+              <option>Associate Professor</option>
+              <option>Assistant Professor</option>
+              <option>Lecturer</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="teacherDept">Teacher's Department</label>
+            <select id="teacherDept"></select>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Dates</h2>
+
+          <div class="field date-field" data-key="performance">
+            <label id="lblPerf" for="datePerf">Date of Performance <span class="req">*</span></label>
+            <div class="date-row">
+              <input type="text" id="datePerf" class="date-display" readonly placeholder="dd-mm-yyyy"
+                aria-labelledby="lblPerf">
+              <button type="button" class="select-btn" aria-haspopup="dialog" aria-expanded="false">SELECT</button>
+            </div>
+            <div class="calendar" role="dialog" aria-label="Choose date of performance" hidden></div>
+          </div>
+
+          <div class="field date-field" data-key="submission">
+            <label id="lblSub" for="dateSub">Date of Submission <span class="req">*</span></label>
+            <div class="date-row">
+              <input type="text" id="dateSub" class="date-display" readonly placeholder="dd-mm-yyyy"
+                aria-labelledby="lblSub">
+              <button type="button" class="select-btn" aria-haspopup="dialog" aria-expanded="false">SELECT</button>
+            </div>
+            <div class="calendar" role="dialog" aria-label="Choose date of submission" hidden></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Cover page type</h2>
+          <div class="field">
+            <label for="coverType">Select type <span class="req">*</span></label>
+            <select id="coverType" required>
+              <option value="" disabled selected>Choose a type…</option>
+              <option>Assignment</option>
+              <option>Cover Page</option>
+              <option>Project Proposal</option>
+              <option>Thesis Proposal</option>
+            </select>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <button type="submit" class="generate">GENERATE NOW</button>
+          <p class="hint">Opens your browser's print dialog. Choose <b>Save as PDF</b> to download the cover page.</p>
+        </section>
+      </form>
+
+      <!-- ============ RIGHT : LIVE PREVIEW ============ -->
+      <aside class="preview-col" id="preview" aria-label="Live preview">
+        <div class="preview-head">
+          <h2>Live preview</h2>
+          <span>A4 · updates as you type</span>
+        </div>
+
+        <div class="scaler" id="scaler">
+          <article class="paper" id="paper">
+            <img class="paper-logo" src="assets/mbstu-logo.webp" alt="">
+            <p class="uni">MAWLANA BHASHANI SCIENCE &amp; TECHNOLOGY UNIVERSITY</p>
+            <p class="loc">Santosh, Tangail-1902</p>
+            <h3 class="doc-type"><span class="v" id="pType" data-ph="DOCUMENT TYPE"></span></h3>
+
+            <div class="info">
+              <div class="row"><span class="l">Department of</span><span>:</span><span><span class="v" id="pDept"
+                    data-ph="Your department"></span></span></div>
+              <div class="row"><span class="l" data-lbl="no">Assignment No</span><span>:</span><span><span class="v"
+                    id="pNo" data-ph="No."></span></span></div>
+              <div class="row"><span class="l">Course Code</span><span>:</span><span><span class="v" id="pCode"
+                    data-ph="Course code"></span></span></div>
+              <div class="row"><span class="l">Course Title</span><span>:</span><span><span class="v" id="pCourseTitle"
+                    data-ph="Course title"></span></span></div>
+              <div class="row"><span class="l" data-lbl="name">Name of Assignment</span><span>:</span><span><span
+                    class="v" id="pAssignName" data-ph="Title"></span></span></div>
+            </div>
+
+            <div class="boxes">
+              <div class="box">
+                <div>Submitted by,</div>
+                <div>Name : <span class="v" id="pName" data-ph="Your name"></span></div>
+                <div>ID: <span class="v" id="pId" data-ph="Your ID"></span></div>
+                <div>Session: <span class="v" id="pSession" data-ph="Session"></span></div>
+                <div>Year: <span class="v" id="pYear" data-ph="Year"></span></div>
+                <div>Semester: <span class="v" id="pSemester" data-ph="Semester"></span></div>
+                <div>Dept. of <span class="v" id="pDeptShort" data-ph="Dept"></span>, MBSTU</div>
+              </div>
+              <div class="box to">
+                <div>Submitted to,</div>
+                <div class="box-center">
+                  <div><span class="v" id="pTName" data-ph="Teacher's name"></span></div>
+                  <div><span class="v" id="pTDesig" data-ph="Designation"></span></div>
+                  <div>Department of <span class="v" id="pTDept" data-ph="Dept"></span>, MBSTU</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dates">
+              <div>Date of Performance<br><span class="v" id="pPerf" data-ph="dd-mm-yyyy"></span></div>
+              <div class="right">Date of Submission<br><span class="v" id="pSub" data-ph="dd-mm-yyyy"></span></div>
+            </div>
+          </article>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      ©<a href="https://github.com/nitunkrishna" target="_blank" rel="noopener">Nitun Krishna Biswas</a>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
