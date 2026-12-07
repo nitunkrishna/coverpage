@@ -611,6 +611,7 @@ select:focus {
 }
 
 @media print {
+
   html,
   body {
     background: #fff !important;
@@ -758,4 +759,12 @@ select:focus {
   justify-content: center;
   align-items: center;
   text-align: center;
+}
+
+.info .row[hidden] {
+  display: none;
+}
+
+.grid-2:has(#noField[hidden]) {
+  grid-template-columns: 1fr;
 }

@@ -4,54 +4,68 @@
 
   /* ---------- Data ---------- */
   const FACULTIES = [
-    { name: 'Faculty of Engineering', depts: [
-      { name: 'Computer Science and Engineering (CSE)', short: 'CSE', code: 'CSE' },
-      { name: 'Information and Communication Technology (ICT)', short: 'ICT', code: 'ICT' },
-      { name: 'Textile Engineering (TE)', short: 'TE', code: 'TE' },
-      { name: 'Mechanical Engineering (ME)', short: 'ME', code: 'ME' },
-    ]},
-    { name: 'Faculty of Life Science', depts: [
-      { name: 'Environmental Science and Resource Management (ESRM)', short: 'ESRM', code: 'ESRM' },
-      { name: 'Criminology and Police Science (CPS)', short: 'CPS', code: 'CPS' },
-      { name: 'Food Technology and Nutritional Science (FTNS)', short: 'FTNS', code: 'FTNS' },
-      { name: 'Biotechnology and Genetic Engineering (BGE)', short: 'BGE', code: 'BGE' },
-      { name: 'Biochemistry and Molecular Biology (BMB)', short: 'BMB', code: 'BMB' },
-      { name: 'Pharmacy (PHAR)', short: 'PHAR', code: 'PHAR' },
-    ]},
-    { name: 'Faculty of Science', depts: [
-      { name: 'Chemistry', short: 'CHEM', code: 'CHEM' },
-      { name: 'Mathematics', short: 'MATH', code: 'MATH' },
-      { name: 'Physics', short: 'PHY', code: 'PHY' },
-      { name: 'Statistics', short: 'STAT', code: 'STAT' },
-    ]},
-    { name: 'Faculty of Business Studies', depts: [
-      { name: 'Accounting', short: 'ACCT', code: 'ACC' },
-      { name: 'Management', short: 'MGT', code: 'MGT' },
-    ]},
-    { name: 'Faculty of Social Science', depts: [
-      { name: 'Economics', short: 'ECO', code: 'ECO' },
-    ]},
-    { name: 'Faculty of Arts', depts: [
-      { name: 'English', short: 'ENG', code: 'ENG' },
-    ]},
-    { name: 'Faculty of Veterinary Medicine and Animal Sciences', depts: [
-      { name: 'Veterinary Science and Animal Husbandry', short: 'Veterinary Science and Animal Husbandry', code: 'VSAH' },
-    ]},
+    {
+      name: 'Faculty of Engineering', depts: [
+        { name: 'Computer Science and Engineering (CSE)', short: 'CSE', code: 'CSE' },
+        { name: 'Information and Communication Technology (ICT)', short: 'ICT', code: 'ICT' },
+        { name: 'Textile Engineering (TE)', short: 'TE', code: 'TE' },
+        { name: 'Mechanical Engineering (ME)', short: 'ME', code: 'ME' },
+      ]
+    },
+    {
+      name: 'Faculty of Life Science', depts: [
+        { name: 'Environmental Science and Resource Management (ESRM)', short: 'ESRM', code: 'ESRM' },
+        { name: 'Criminology and Police Science (CPS)', short: 'CPS', code: 'CPS' },
+        { name: 'Food Technology and Nutritional Science (FTNS)', short: 'FTNS', code: 'FTNS' },
+        { name: 'Biotechnology and Genetic Engineering (BGE)', short: 'BGE', code: 'BGE' },
+        { name: 'Biochemistry and Molecular Biology (BMB)', short: 'BMB', code: 'BMB' },
+        { name: 'Pharmacy (PHAR)', short: 'PHAR', code: 'PHAR' },
+      ]
+    },
+    {
+      name: 'Faculty of Science', depts: [
+        { name: 'Chemistry', short: 'CHEM', code: 'CHEM' },
+        { name: 'Mathematics', short: 'MATH', code: 'MATH' },
+        { name: 'Physics', short: 'PHY', code: 'PHY' },
+        { name: 'Statistics', short: 'STAT', code: 'STAT' },
+      ]
+    },
+    {
+      name: 'Faculty of Business Studies', depts: [
+        { name: 'Accounting', short: 'ACCT', code: 'ACC' },
+        { name: 'Management', short: 'MGT', code: 'MGT' },
+      ]
+    },
+    {
+      name: 'Faculty of Social Science', depts: [
+        { name: 'Economics', short: 'ECO', code: 'ECO' },
+      ]
+    },
+    {
+      name: 'Faculty of Arts', depts: [
+        { name: 'English', short: 'ENG', code: 'ENG' },
+      ]
+    },
+    {
+      name: 'Faculty of Veterinary Medicine and Animal Sciences', depts: [
+        { name: 'Veterinary Science and Animal Husbandry', short: 'Veterinary Science and Animal Husbandry', code: 'VSAH' },
+      ]
+    },
   ];
 
   const DEPT_BY_NAME = {};
   FACULTIES.forEach((f) => f.depts.forEach((d) => { DEPT_BY_NAME[d.name] = d; }));
 
   const TYPES = {
-    'Assignment':       { title: 'ASSIGNMENT',       no: 'Assignment No', name: 'Name of Assignment' },
-    'Cover Page':       { title: 'COVER PAGE',       no: 'Serial No',     name: 'Topic' },
-    'Project Proposal': { title: 'PROJECT PROPOSAL', no: 'Proposal No',   name: 'Project Title' },
-    'Thesis Proposal':  { title: 'THESIS PROPOSAL',  no: 'Proposal No',   name: 'Thesis Title' },
+    'Assignment': { title: 'ASSIGNMENT', no: 'Assignment No', name: 'Name of Assignment', hasNo: true, hasName: true },
+    'Lab Report': { title: 'LAB REPORT', no: 'Lab Report No', name: 'Name of Experiment', hasNo: true, hasName: true },
+    'Project Proposal': { title: 'PROJECT PROPOSAL', no: '', name: 'Project Title', hasNo: false, hasName: false },
+    'Thesis Proposal': { title: 'THESIS PROPOSAL', no: '', name: 'Thesis Title', hasNo: false, hasName: false },
   };
 
-  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const MONTHS_SHORT = MONTHS.map((m) => m.slice(0, 3));
-  const DOW = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+  const DOW = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
   const MIN_YEAR = 1990, MAX_YEAR = 2100;
 
   /* ---------- Department dropdowns ---------- */
@@ -229,8 +243,8 @@
 
       if (focusHint) {
         const sel = focusHint.startsWith('nav-') ? '[data-act="' + focusHint.slice(4) + '"]'
-                  : focusHint === 'title' ? '[data-act="title"]'
-                  : '.selected, .today, .cal-cell';
+          : focusHint === 'title' ? '[data-act="title"]'
+            : '.selected, .today, .cal-cell';
         const f = this.pop.querySelector(sel);
         if (f) f.focus({ preventScroll: true });
       }
@@ -258,6 +272,10 @@
     document.querySelectorAll('[data-lbl="name"]').forEach((el) => { el.textContent = t.name; });
     $('assignNo').placeholder = 'e.g. 01';
     $('assignName').placeholder = 'Enter ' + t.name.toLowerCase();
+    $('noField').hidden = !t.hasNo;
+    $('pNoRow').hidden = !t.hasNo;
+    $('nameField').hidden = !t.hasName;
+    $('pNameRow').hidden = !t.hasName;
 
     text('pType', type ? type.title : '');
     text('pDept', dept ? dept.name : '');
@@ -275,7 +293,7 @@
 
     text('pTName', val('teacherName'));
     text('pTDesig', val('designation'));
-    text('pTDept', tdept ? tdept.short : '');
+    text('pTDept', tdept ? tdept.name.replace(/\s*\([^)]*\)/, '') : '');
 
     text('pPerf', perfDate ? fmt(perfDate) : '');
     text('pSub', subDate ? fmt(subDate) : '');
@@ -301,7 +319,7 @@
   $('coverForm').addEventListener('change', update);
 
   new DatePicker(document.querySelector('[data-key="performance"]'), (d) => { perfDate = d; $('datePerf').closest('.field').classList.remove('invalid'); update(); });
-  new DatePicker(document.querySelector('[data-key="submission"]'),  (d) => { subDate = d; $('dateSub').closest('.field').classList.remove('invalid'); update(); });
+  new DatePicker(document.querySelector('[data-key="submission"]'), (d) => { subDate = d; $('dateSub').closest('.field').classList.remove('invalid'); update(); });
 
   /* ---------- Fit the A4 sheet into its column ---------- */
   const scaler = $('scaler'), paper = $('paper');
@@ -335,6 +353,10 @@
     let first = null;
     REQUIRED.forEach((id) => {
       const el = $(id);
+      if (id === 'assignName' && $('nameField').hidden) {
+        el.closest('.field').classList.remove('invalid');
+        return;
+      }
       let bad = !el.value.trim();
       if (id === 'courseCode') bad = bad || /^[A-Za-z]+-$/.test(el.value.trim());
       el.closest('.field').classList.toggle('invalid', bad);
