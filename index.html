@@ -43,7 +43,7 @@
               <label for="courseCode">Course Code <span class="req">*</span></label>
               <input type="text" id="courseCode" placeholder="e.g. CSE-1101">
             </div>
-            <div class="field">
+            <div class="field" id="noField">
               <label for="assignNo"><span data-lbl="no">Assignment No</span> <span class="req">*</span></label>
               <input type="text" id="assignNo" placeholder="e.g. 01">
             </div>
@@ -54,7 +54,7 @@
             <input type="text" id="courseTitle" required placeholder="e.g. Database Management Systems">
           </div>
 
-          <div class="field">
+          <div class="field" id="nameField">
             <label for="assignName"><span data-lbl="name">Name of Assignment</span> <span class="req">*</span></label>
             <input type="text" id="assignName" placeholder="e.g. ER Diagram for a Library System">
           </div>
@@ -154,7 +154,7 @@
             <select id="coverType" required>
               <option value="" disabled selected>Choose a type…</option>
               <option>Assignment</option>
-              <option>Cover Page</option>
+              <option>Lab Report</option>
               <option>Project Proposal</option>
               <option>Thesis Proposal</option>
             </select>
@@ -184,13 +184,13 @@
             <div class="info">
               <div class="row"><span class="l">Department of</span><span>:</span><span><span class="v" id="pDept"
                     data-ph="Your department"></span></span></div>
-              <div class="row"><span class="l" data-lbl="no">Assignment No</span><span>:</span><span><span class="v"
-                    id="pNo" data-ph="No."></span></span></div>
+              <div class="row" id="pNoRow"><span class="l" data-lbl="no">Assignment No</span><span>:</span><span><span
+                    class="v" id="pNo" data-ph="No."></span></span></div>
               <div class="row"><span class="l">Course Code</span><span>:</span><span><span class="v" id="pCode"
                     data-ph="Course code"></span></span></div>
               <div class="row"><span class="l">Course Title</span><span>:</span><span><span class="v" id="pCourseTitle"
                     data-ph="Course title"></span></span></div>
-              <div class="row"><span class="l" data-lbl="name">Name of Assignment</span><span>:</span><span><span
+              <div class="row" id="pNameRow"><span class="l" data-lbl="name">Name of Assignment</span><span>:</span><span><span
                     class="v" id="pAssignName" data-ph="Title"></span></span></div>
             </div>
 
@@ -207,9 +207,11 @@
               <div class="box to">
                 <div>Submitted to,</div>
                 <div class="box-center">
-                  <div><span class="v" id="pTName" data-ph="Teacher's name"></span></div>
-                  <div><span class="v" id="pTDesig" data-ph="Designation"></span></div>
-                  <div>Department of <span class="v" id="pTDept" data-ph="Dept"></span>, MBSTU</div>
+                  <div style="text-align: left; width: 100%;">
+                    <div><span class="v" id="pTName" data-ph="Teacher's name"></span></div>
+                    <div><span class="v" id="pTDesig" data-ph="Designation"></span></div>
+                    <div>Department of <span class="v" id="pTDept" data-ph="Dept"></span>, MBSTU</div>
+                  </div>
                 </div>
               </div>
             </div>
